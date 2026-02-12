@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Georgia', serif;
+    background:linear-gradient(to right,#ffe6f0,#ffd6e8);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* PAGE SYSTEM */
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    transition:opacity 2s ease;
+    pointer-events:none;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* HEADINGS */
+h1,h2{
+    text-shadow:0 0 25px #ffb3cc;
+}
+
+/* HEART BUTTON */
+.heart-btn{
+    font-size:70px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* FLOATING HEART GLOW */
+.bg-heart{
+    position:absolute;
+    color:#ff99bb;
+    animation:floatUp 10s linear infinite;
+    opacity:0.5;
+    filter:blur(1px);
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* MOVIE STRIP */
+.slideshow{
+    display:flex;
+    gap:20px;
+    overflow:hidden;
+    width:85%;
+    border-top:20px solid black;
+    border-bottom:20px solid black;
+    padding:15px;
+}
+
+.slideshow img{
+    height:260px;
+    border-radius:12px;
+    animation:slide 20s linear infinite, zoom 6s ease-in-out infinite alternate;
+}
+
+@keyframes slide{
+0%{transform:translateX(0);}
+100%{transform:translateX(-100%);}
+}
+
+@keyframes zoom{
+0%{scale:1;}
+100%{scale:1.08;}
+}
+
+/* ENVELOPE */
+.envelope{
+    width:220px;
+    height:150px;
+    background:#ff99bb;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 0 25px #ffb3cc;
+}
+
+.flap{
+    width:0;
+    height:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-bottom:80px solid #ffc2d1;
+    position:absolute;
+    top:-80px;
+    left:0;
+    transition:1s;
+    transform-origin:top;
+}
+
+/* LETTER */
+.letter{
+    width:380px;
+    background:white;
+    color:#333;
+    padding:30px;
+    border-radius:12px;
+    margin-top:20px;
+    display:none;
+    box-shadow:0 0 40px #ffb3cc;
+    backdrop-filter:blur(5px);
+}
+
+.typewriter{
+    border-right:2px solid pink;
+    white-space:pre-wrap;
+}
+
+/* BACKGROUND BLUR WHEN LETTER OPENS */
+.blur{
+    filter:blur(5px);
+    transition:filter 1s ease;
+}
+
+/* BOUQUET */
+.bouquet{
+    font-size:110px;
+    animation:swing 3s ease-in-out infinite,
+              glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes swing{
+0%{transform:rotate(-6deg);}
+50%{transform:rotate(6deg);}
+100%{transform:rotate(-6deg);}
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px pink;}
+100%{text-shadow:0 0 40px #ff69b4;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<script>
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="bg-heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),10000);
+},600);
+</script>
+
+<!-- MUSIC -->
+<iframe id="music" width="0" height="0" allow="autoplay"></iframe>
+
+<script>
+function playMusic(){
+document.getElementById("music").src=
+"https://www.youtube.com/embed/PFMjgHomntE?start=1&end=271&autoplay=1&loop=1&playlist=PFMjgHomntE";
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Happy Valentine’s Day, My Love! 💕</h1>
+<div class="heart-btn" onclick="nextPage(2); playMusic();">❤️</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>Our Love Story 🎬</h2>
+<div class="slideshow">
+<img src="https://drive.google.com/uc?export=view&id=1nIYOSj5W-cYufljZKrOkf0AD_noI2LwX">
+<img src="https://drive.google.com/uc?export=view&id=1aDL_ggSbu35P-x-paRBV6acYMixcuEcX">
+<img src="https://drive.google.com/uc?export=view&id=10b1xFakZUa_CSCfwApocNUN6Eur5KmNM">
+</div>
+<div class="heart-btn" onclick="nextPage(3)">❤️</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div id="contentWrap">
+<div class="envelope" onclick="openLetter()">
+<div class="flap" id="flap"></div>
+</div>
+</div>
+
+<div class="letter" id="letterBox">
+<p id="typeText" class="typewriter"></p>
+<div class="heart-btn" onclick="nextPage(4)">❤️</div>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="bouquet">💐🌸🌷🌹🌺</div>
+<h2>My love also deserves flowers</h2>
+<div class="heart-btn" onclick="nextPage(5)">❤️</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<h1>Happy Valentine’s Day, My Love! 💖</h1>
+</div>
+
+<script>
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+}
+
+/* TYPEWRITER LETTER */
+const message=`Happy Valentines day to the man I love.
+Heaven knows how much I love you.
+A man like you deserve all the most precious love in the world.
+No words can express how grateful I am to find someone like you.
+I know you already know but Thank you for leading me to God.
+May our love will grow with God's guidance.
+I hope the distance between us will not be the reason for us to end
+but it will help us foster and become stronger.
+I love you so much my love, hubby, mauwii wowwiiee, and berttycakes.
+I miss you love!`;
+
+function openLetter(){
+document.getElementById("flap").style.transform="rotateX(180deg)";
+document.getElementById("letterBox").style.display="block";
+document.getElementById("contentWrap").classList.add("blur");
+
+let i=0;
+function typeWriter(){
+if(i<message.length){
+document.getElementById("typeText").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+}
+typeWriter();
+}
+</script>
+
+</body>
+</html>
